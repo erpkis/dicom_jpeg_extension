@@ -1,0 +1,7 @@
+/ext/dicom_jpeg_extension/Makefile
+/ext/dicom_jpeg_extension/mkmf.log
+/ext/dicom_jpeg_extension/test/build/
+*.so
+*.o
+.cache/
+pkg/
