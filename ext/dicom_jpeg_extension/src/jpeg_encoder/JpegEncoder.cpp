@@ -57,6 +57,11 @@ std::vector<uint8_t> JpegEncoder::dicom_to_jpeg(DcmDataset* dataset, const std::
         rows = image->getHeight();
         cols = image->getWidth();
         
+        int ok = 0;
+        if (image->getVoiLutCount() > 0) ok = image->setVoiLut(0);
+        else if (image->getWindowCount() > 0) ok = image->setWindow(0);
+        if (!ok) image->setMinMaxWindow();
+
         const void* pixel_data = image->getOutputData(8, 0, 0); // 8 bitow do jpeg, nie potrzebujemy wiecej bo nie musi to byc az tak precyzyjne nawet jesli obrazek bedzie mial w tagu "BITSALLOCATED" 16 bitow to zostanie znormalizowany do podanej przez mnie wartosci. Frame czyli która klatke mam wyjąć w naszym przypadku bedzie to zawsze 0 bo mamy modalnosc gdzie wystepuje 1 klatka per 1 dicom (MR/CT/DX). Planar = 0, bo monohrome procesujemy inna wartosc moglaby byc przy rgb. A zwracam void* poniewaz ta funkcja moze zwrocic rozne wartosci bitow w zaleznosci co bedzie pierwszym parametrem tej funkcji
         
         if (pixel_data == nullptr) {
