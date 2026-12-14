@@ -42,7 +42,7 @@ Gem::Specification.new do |spec|
   # User's system will auto-install these when they install your gem
   
   # Rice: Bridges C++ and Ruby (converts C++ classes to Ruby classes)
-  spec.add_runtime_dependency "rice", "~> 4.0"
+  spec.add_runtime_dependency "rice", "4.5.0"
   
   # ========================================
   # DEVELOPMENT DEPENDENCIES (only for gem developers)

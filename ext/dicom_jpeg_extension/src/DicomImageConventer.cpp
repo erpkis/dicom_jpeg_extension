@@ -4,6 +4,8 @@
 #include <dcmtk/dcmdata/dcfilefo.h>
 #include <dcmtk/dcmimgle/dcmimage.h>
 #include <dcmtk/dcmjpeg/djdecode.h>
+#include <dcmtk/dcmjpls/djdecode.h>, have_library('dcmjpls')
+#include <dcmtk/dcmdata/dcrledrg.h>
 #include <dcmtk/dcmsr/dsrdoc.h>
 #include <dcmtk/dcmsr/dsrtypes.h>
 #include <dcmtk/ofstd/ofcond.h>
@@ -30,6 +32,9 @@ void DicomImageConverter::ensure_codecs_registered(){
   std::lock_guard<std::mutex> lock(codex_mutex);
     if (!codex_registered) {
         DJDecoderRegistration::registerCodecs();
+        DJLSDecoderRegistration::registerCodecs();
+        DcmRLEDecoderRegistration::registerCodecs();
+        //  nie ma jpeg 2000 moze sie przydac w przyszlosci
         codex_registered = true;
     }
 }
