@@ -1,3 +1,4 @@
+gem 'rice', '4.5.0'
 require 'mkmf-rice'
 have_library('dcmdata')
 have_library('dcmjpeg')
