@@ -1,6 +1,7 @@
 require 'mkmf-rice'
 have_library('dcmdata')
 have_library('dcmjpeg')
+have_library('dcmjpls')
 have_library('dcmimgle')
 have_library('dcmsr')
 have_library('ofstd')
